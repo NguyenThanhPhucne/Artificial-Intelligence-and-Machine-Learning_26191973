@@ -1,0 +1,7 @@
+,Benign,FTP-BruteForce,SSH-Bruteforce,Total
+Raw file,667626,193360,187589,1048575
+No missing values,663808,193354,187589,1044751
+No negative values,663803,193354,187589,1044746
+No duplicates,525240,53,94048,619341
+No contradictory labels,525240,46,94041,619327
+Sample,63572,46,11382,75000
