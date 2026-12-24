@@ -1,0 +1,81 @@
+csv_column,cic_feature_name,cic_description,role,note,dtype,n_unique,level_of_measurement,report_description
+Dst Port,,,categorical,"Not in CIC Table 3. Destination TCP/UDP port of the flow. Almost gives the label away on this day (FTP = 21, SSH = 22); excluded from the main model, used only in one extra test.",int64,7770,nominal,"[Author] Not in CIC Table 3. Destination TCP/UDP port of the flow. Almost gives the label away on this day (FTP = 21, SSH = 22); excluded from the main model, used only in one extra test."
+Protocol,,,categorical,"Not in CIC Table 3. IP protocol number; values observed: 0, 6 (TCP), 17 (UDP).",int64,3,nominal,"[Author] Not in CIC Table 3. IP protocol number; values observed: 0, 6 (TCP), 17 (UDP)."
+Timestamp,,,identifier,Not in CIC Table 3. Flow start time 'dd/mm/yyyy hh:mm:ss' on a 12-hour clock without AM/PM (SSH-Bruteforce ran 14:01-15:31 per CIC Table 2 but is stored as 02:01-03:32); 5 rows carry 1970 dates. Not a flow property: excluded.,object,31919,interval,[Author] Not in CIC Table 3. Flow start time 'dd/mm/yyyy hh:mm:ss' on a 12-hour clock without AM/PM (SSH-Bruteforce ran 14:01-15:31 per CIC Table 2 but is stored as 02:01-03:32); 5 rows carry 1970 dates. Not a flow property: excluded.
+Flow Duration,fl_dur,Flow duration,numeric,,int64,389487,ratio (discrete),Flow duration
+Tot Fwd Pkts,tot_fw_pk,Total packets in the forward direction,numeric,,int64,750,ratio (discrete),Total packets in the forward direction
+Tot Bwd Pkts,tot_bw_pk,Total packets in the backward direction,numeric,,int64,988,ratio (discrete),Total packets in the backward direction
+TotLen Fwd Pkts,tot_l_fw_pkt,Total size of packet in forward direction,numeric,,int64,5842,ratio (discrete),Total size of packet in forward direction
+TotLen Bwd Pkts,,,numeric,"Not in CIC Table 3; by analogy with TotLen Fwd Pkts, total size of packets in the backward direction.",int64,15656,ratio (discrete),"[Author] Not in CIC Table 3; by analogy with TotLen Fwd Pkts, total size of packets in the backward direction."
+Fwd Pkt Len Max,fw_pkt_l_max,Maximum size of packet in forward direction,numeric,,int64,1390,ratio (discrete),Maximum size of packet in forward direction
+Fwd Pkt Len Min,fw_pkt_l_min,Minimum size of packet in forward direction,numeric,,int64,112,ratio (discrete),Minimum size of packet in forward direction
+Fwd Pkt Len Mean,fw_pkt_l_avg,Average size of packet in forward direction,numeric,,float64,17879,ratio (continuous),Average size of packet in forward direction
+Fwd Pkt Len Std,fw_pkt_l_std,Standard deviation size of packet in forward direction,numeric,,float64,27501,ratio (continuous),Standard deviation size of packet in forward direction
+Bwd Pkt Len Max,Bw_pkt_l_max,Maximum size of packet in backward direction,numeric,,int64,958,ratio (discrete),Maximum size of packet in backward direction
+Bwd Pkt Len Min,Bw_pkt_l_min,Minimum size of packet in backward direction,numeric,,int64,270,ratio (discrete),Minimum size of packet in backward direction
+Bwd Pkt Len Mean,Bw_pkt_l_avg,Mean size of packet in backward direction,numeric,,float64,24524,ratio (continuous),Mean size of packet in backward direction
+Bwd Pkt Len Std,Bw_pkt_l_std,Standard deviation size of packet in backward direction,numeric,,float64,28866,ratio (continuous),Standard deviation size of packet in backward direction
+Flow Byts/s,fl_byt_s,flow byte rate that is number of packets transferred per second,numeric,CIC text says 'packets'; the name and the separate Flow Pkts/s column indicate bytes per second. Contains Infinity/NaN when the flow duration is zero.,float64,454331,ratio (continuous),flow byte rate that is number of packets transferred per second
+Flow Pkts/s,fl_pkt_s,flow packets rate that is number of packets transferred per second,numeric,Contains Infinity when the flow duration is zero.,float64,417161,ratio (continuous),flow packets rate that is number of packets transferred per second
+Flow IAT Mean,fl_iat_avg,Average time between two flows,numeric,,float64,418616,ratio (continuous),Average time between two flows
+Flow IAT Std,fl_iat_std,Standard deviation time two flows,numeric,,float64,416665,ratio (continuous),Standard deviation time two flows
+Flow IAT Max,fl_iat_max,Maximum time between two flows,numeric,,int64,295372,ratio (discrete),Maximum time between two flows
+Flow IAT Min,fl_iat_min,Minimum time between two flows,numeric,,int64,66502,ratio (discrete),Minimum time between two flows
+Fwd IAT Tot,fw_iat_tot,Total time between two packets sent in the forward direction,numeric,,int64,352371,ratio (discrete),Total time between two packets sent in the forward direction
+Fwd IAT Mean,fw_iat_avg,Mean time between two packets sent in the forward direction,numeric,,float64,373753,ratio (continuous),Mean time between two packets sent in the forward direction
+Fwd IAT Std,fw_iat_std,Standard deviation time between two packets sent in the forward direction,numeric,,float64,341527,ratio (continuous),Standard deviation time between two packets sent in the forward direction
+Fwd IAT Max,fw_iat_max,Maximum time between two packets sent in the forward direction,numeric,,int64,303758,ratio (discrete),Maximum time between two packets sent in the forward direction
+Fwd IAT Min,fw_iat_min,Minimum time between two packets sent in the forward direction,numeric,,int64,89615,ratio (discrete),Minimum time between two packets sent in the forward direction
+Bwd IAT Tot,bw_iat_tot,Total time between two packets sent in the backward direction,numeric,,int64,293735,ratio (discrete),Total time between two packets sent in the backward direction
+Bwd IAT Mean,bw_iat_avg,Mean time between two packets sent in the backward direction,numeric,,float64,309260,ratio (continuous),Mean time between two packets sent in the backward direction
+Bwd IAT Std,bw_iat_std,Standard deviation time between two packets sent in the backward direction,numeric,,float64,330389,ratio (continuous),Standard deviation time between two packets sent in the backward direction
+Bwd IAT Max,bw_iat_max,Maximum time between two packets sent in the backward direction,numeric,,int64,222886,ratio (discrete),Maximum time between two packets sent in the backward direction
+Bwd IAT Min,bw_iat_min,Minimum time between two packets sent in the backward direction,numeric,,int64,108796,ratio (discrete),Minimum time between two packets sent in the backward direction
+Fwd PSH Flags,fw_psh_flag,Number of times the PSH flag was set in packets travelling in the forward direction (0 for UDP),numeric,,int64,2,ratio (discrete),Number of times the PSH flag was set in packets travelling in the forward direction (0 for UDP)
+Bwd PSH Flags,bw_psh_flag,Number of times the PSH flag was set in packets travelling in the backward direction (0 for UDP),numeric,,int64,1,ratio (discrete),Number of times the PSH flag was set in packets travelling in the backward direction (0 for UDP)
+Fwd URG Flags,fw_urg_flag,Number of times the URG flag was set in packets travelling in the forward direction (0 for UDP),numeric,,int64,1,ratio (discrete),Number of times the URG flag was set in packets travelling in the forward direction (0 for UDP)
+Bwd URG Flags,bw_urg_flag,Number of times the URG flag was set in packets travelling in the backward direction (0 for UDP),numeric,,int64,1,ratio (discrete),Number of times the URG flag was set in packets travelling in the backward direction (0 for UDP)
+Fwd Header Len,fw_hdr_len,Total bytes used for headers in the forward direction,numeric,,int64,1237,ratio (discrete),Total bytes used for headers in the forward direction
+Bwd Header Len,bw_hdr_len,Total bytes used for headers in the forward direction,numeric,CIC text repeats 'forward'; the name indicates the backward direction (copy error in the source table).,int64,1843,ratio (discrete),Total bytes used for headers in the forward direction
+Fwd Pkts/s,fw_pkt_s,Number of forward packets per second,numeric,,float64,410764,ratio (continuous),Number of forward packets per second
+Bwd Pkts/s,bw_pkt_s,Number of backward packets per second,numeric,,float64,359869,ratio (continuous),Number of backward packets per second
+Pkt Len Min,pkt_len_min,Minimum length of a flow,numeric,Name indicates minimum packet length.,int64,80,ratio (discrete),Minimum length of a flow
+Pkt Len Max,pkt_len_max,Maximum length of a flow,numeric,Name indicates maximum packet length.,int64,1139,ratio (discrete),Maximum length of a flow
+Pkt Len Mean,pkt_len_avg,Mean length of a flow,numeric,Name indicates mean packet length.,float64,36030,ratio (continuous),Mean length of a flow
+Pkt Len Std,pkt_len_std,Standard deviation length of a flow,numeric,Name indicates standard deviation of packet length.,float64,42554,ratio (continuous),Standard deviation length of a flow
+Pkt Len Var,pkt_len_va,Minimum inter-arrival time of packet,numeric,"CIC text is a copy error: in this file the column equals Pkt Len Std squared (correlation 1.0 over all 1,048,575 rows), i.e. packet-length variance. Redundant with Pkt Len Std.",float64,42707,ratio (continuous),Minimum inter-arrival time of packet
+FIN Flag Cnt,fin_cnt,Number of packets with FIN,numeric,,int64,2,ratio (discrete),Number of packets with FIN
+SYN Flag Cnt,syn_cnt,Number of packets with SYN,numeric,,int64,2,ratio (discrete),Number of packets with SYN
+RST Flag Cnt,rst_cnt,Number of packets with RST,numeric,,int64,2,ratio (discrete),Number of packets with RST
+PSH Flag Cnt,pst_cnt,Number of packets with PUSH,numeric,,int64,2,ratio (discrete),Number of packets with PUSH
+ACK Flag Cnt,ack_cnt,Number of packets with ACK,numeric,,int64,2,ratio (discrete),Number of packets with ACK
+URG Flag Cnt,urg_cnt,Number of packets with URG,numeric,,int64,2,ratio (discrete),Number of packets with URG
+CWE Flag Count,cwe_cnt,Number of packets with CWE,numeric,,int64,1,ratio (discrete),Number of packets with CWE
+ECE Flag Cnt,ece_cnt,Number of packets with ECE,numeric,,int64,2,ratio (discrete),Number of packets with ECE
+Down/Up Ratio,down_up_ratio,Download and upload ratio,numeric,,int64,33,ratio (discrete),Download and upload ratio
+Pkt Size Avg,pkt_size_avg,Average size of packet,numeric,,float64,35682,ratio (continuous),Average size of packet
+Fwd Seg Size Avg,fw_seg_avg,Average size observed in the forward direction,numeric,,float64,17879,ratio (continuous),Average size observed in the forward direction
+Bwd Seg Size Avg,bw_seg_avg,Average size observed in the backward direction,numeric,,float64,24523,ratio (continuous),Average size observed in the backward direction
+Fwd Byts/b Avg,fw_byt_blk_avg,Average number of bytes bulk rate in the forward direction,numeric,,int64,1,ratio (discrete),Average number of bytes bulk rate in the forward direction
+Fwd Pkts/b Avg,fw_pkt_blk_avg,Average number of packets bulk rate in the forward direction,numeric,,int64,1,ratio (discrete),Average number of packets bulk rate in the forward direction
+Fwd Blk Rate Avg,fw_blk_rate_avg,Average number of bulk rate in the forward direction,numeric,,int64,1,ratio (discrete),Average number of bulk rate in the forward direction
+Bwd Byts/b Avg,bw_byt_blk_avg,Average number of bytes bulk rate in the backward direction,numeric,,int64,1,ratio (discrete),Average number of bytes bulk rate in the backward direction
+Bwd Pkts/b Avg,bw_pkt_blk_avg,Average number of packets bulk rate in the backward direction,numeric,,int64,1,ratio (discrete),Average number of packets bulk rate in the backward direction
+Bwd Blk Rate Avg,bw_blk_rate_avg,Average number of bulk rate in the backward direction,numeric,,int64,1,ratio (discrete),Average number of bulk rate in the backward direction
+Subflow Fwd Pkts,subfl_fw_pk,The average number of packets in a sub flow in the forward direction,numeric,,int64,750,ratio (discrete),The average number of packets in a sub flow in the forward direction
+Subflow Fwd Byts,subfl_fw_byt,The average number of bytes in a sub flow in the forward direction,numeric,,int64,5842,ratio (discrete),The average number of bytes in a sub flow in the forward direction
+Subflow Bwd Pkts,subfl_bw_pkt,The average number of packets in a sub flow in the backward direction,numeric,,int64,988,ratio (discrete),The average number of packets in a sub flow in the backward direction
+Subflow Bwd Byts,subfl_bw_byt,The average number of bytes in a sub flow in the backward direction,numeric,,int64,15656,ratio (discrete),The average number of bytes in a sub flow in the backward direction
+Init Fwd Win Byts,fw_win_byt,Number of bytes sent in initial window in the forward direction,numeric,"-1 = no TCP window observed (inferred from the data: all non-TCP flows, and TCP flows without backward packets); kept.",int64,3265,ratio (discrete),Number of bytes sent in initial window in the forward direction
+Init Bwd Win Byts,bw_win_byt,# of bytes sent in initial window in the backward direction,numeric,"-1 = no TCP window observed (inferred from the data: all non-TCP flows, and TCP flows without backward packets); kept.",int64,3546,ratio (discrete),# of bytes sent in initial window in the backward direction
+Fwd Act Data Pkts,Fw_act_pkt,# of packets with at least 1 byte of TCP data payload in the forward direction,numeric,,int64,112,ratio (discrete),# of packets with at least 1 byte of TCP data payload in the forward direction
+Fwd Seg Size Min,fw_seg_min,Minimum segment size observed in the forward direction,numeric,,int64,10,ratio (discrete),Minimum segment size observed in the forward direction
+Active Mean,atv_avg,Mean time a flow was active before becoming idle,numeric,,float64,73591,ratio (continuous),Mean time a flow was active before becoming idle
+Active Std,atv_std,Standard deviation time a flow was active before becoming idle,numeric,,float64,55382,ratio (continuous),Standard deviation time a flow was active before becoming idle
+Active Max,atv_max,Maximum time a flow was active before becoming idle,numeric,,int64,71437,ratio (discrete),Maximum time a flow was active before becoming idle
+Active Min,atv_min,Minimum time a flow was active before becoming idle,numeric,,int64,38864,ratio (discrete),Minimum time a flow was active before becoming idle
+Idle Mean,idl_avg,Mean time a flow was idle before becoming active,numeric,,float64,80416,ratio (continuous),Mean time a flow was idle before becoming active
+Idle Std,idl_std,Standard deviation time a flow was idle before becoming active,numeric,,float64,57844,ratio (continuous),Standard deviation time a flow was idle before becoming active
+Idle Max,idl_max,Maximum time a flow was idle before becoming active,numeric,,int64,59131,ratio (discrete),Maximum time a flow was idle before becoming active
+Idle Min,idl_min,Minimum time a flow was idle before becoming active,numeric,,int64,69043,ratio (discrete),Minimum time a flow was idle before becoming active
+Label,,,target,"Not in CIC Table 3. Ground-truth class: Benign, FTP-BruteForce or SSH-Bruteforce.",object,3,nominal,"[Author] Not in CIC Table 3. Ground-truth class: Benign, FTP-BruteForce or SSH-Bruteforce."
