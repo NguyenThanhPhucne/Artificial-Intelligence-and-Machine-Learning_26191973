@@ -1,8 +1,8 @@
 # Multi-class Classification for Cloud Network Intrusion Detection on AWS Using CSE-CIC-IDS2018
 
-Project for CMP6202 Artificial Intelligence and Machine Learning (Birmingham City University, 2026–27). Seven
-classifiers label network flows as Benign, FTP-BruteForce or SSH-Bruteforce, using one day of the CSE-CIC-IDS2018
-dataset.
+This is my project for CMP6202 Artificial Intelligence and Machine Learning (Birmingham City University, 2026–27). I
+train seven classifiers to label network flows as Benign, FTP-BruteForce or SSH-Bruteforce, using one day of the
+CSE-CIC-IDS2018 dataset.
 
 ## Notebooks
 
@@ -34,13 +34,13 @@ The cleaned 75,000-flow sample is already in `data/processed/`, so notebooks 02 
 
 ### Licence and citation
 
-- **Licence:** CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), as listed for the Kaggle mirror.
+- **Licence:** CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), as listed for the Kaggle mirror I used.
 - **Citation:** the Canadian Institute for Cybersecurity asks that “any use or redistribution of the data must include a
   citation to the CSE-CIC-IDS2018 dataset and a link to this page in AWS”
   (<https://www.unb.ca/cic/datasets/ids-2018.html>, section 5). The AWS page is linked above.
-- **Changes made:** `data/processed/sample_75k_dedup.parquet` comes from `02-14-2018.csv`. Rows with Infinity, NaN or
-  impossible negative values were removed, then duplicate and contradictory flows, and a stratified sample of 75,000
-  flows was taken (seed 42). The counts are in `reports/tables/3_3_cleaning_stages.csv`.
+- **My changes:** `data/processed/sample_75k_dedup.parquet` comes from `02-14-2018.csv`. I removed rows with Infinity,
+  NaN or impossible negative values, removed duplicate and contradictory flows, and took a stratified sample of 75,000
+  flows (seed 42). The counts are in `reports/tables/3_3_cleaning_stages.csv`.
 
 > Sharafaldin, I., Lashkari, A.H. and Ghorbani, A.A. (2018) ‘Toward generating a new intrusion detection dataset and
 > intrusion traffic characterization’, *Proceedings of the 4th International Conference on Information Systems Security
