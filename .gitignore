@@ -5,6 +5,12 @@ IDS 2018 Intrusion CSVs (CSE-CIC-IDS2018)/
 models/*
 !models/.gitkeep
 
+# Figures and tables are saved again by the notebooks; notebook 02 needs the cleaning counts
+reports/figures/*
+!reports/figures/.gitkeep
+reports/tables/*
+!reports/tables/3_3_cleaning_stages.csv
+
 .venv/
 __pycache__/
 .ipynb_checkpoints/
