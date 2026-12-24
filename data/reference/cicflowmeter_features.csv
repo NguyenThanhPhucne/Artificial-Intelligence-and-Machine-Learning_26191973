@@ -1,5 +1,5 @@
 csv_column,cic_feature_name,cic_description,role,note
-Dst Port,,,categorical,"Not in CIC Table 3. Destination TCP/UDP port of the flow. Near-perfect proxy for the label on this day (FTP = 21, SSH = 22); excluded from the main model, used only in an ablation."
+Dst Port,,,categorical,"Not in CIC Table 3. Destination TCP/UDP port of the flow. Almost gives the label away on this day (FTP = 21, SSH = 22); excluded from the main model, used only in one extra test."
 Protocol,,,categorical,"Not in CIC Table 3. IP protocol number; values observed: 0, 6 (TCP), 17 (UDP)."
 Timestamp,,,identifier,"Not in CIC Table 3. Flow start time 'dd/mm/yyyy hh:mm:ss' on a 12-hour clock without AM/PM (SSH-Bruteforce ran 14:01-15:31 per CIC Table 2 but is stored as 02:01-03:32); 5 rows carry 1970 dates. Not a flow property: excluded."
 Flow Duration,fl_dur,Flow duration,numeric,
