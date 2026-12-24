@@ -55,8 +55,8 @@ The cleaned 75,000-flow sample is already in `data/processed/`, so notebooks 02 
 To run the notebooks on a computer instead, replace the first code cell with `%cd ..`, so that they run from the project
 folder.
 
-The outputs saved in the notebooks come from a run on Google Colab on 24 December 2026, with the libraries that Colab
-already has. Every random step uses seed 42, but other library versions can choose different settings and give slightly
+The outputs saved in the notebooks and in `reports/` come from a run on Google Colab on 24 December 2026, with the
+libraries that Colab already has. Every random step uses seed 42, but other library versions can choose different settings and give slightly
 different scores. Timings change on every run.
 
 ## Folders
@@ -67,4 +67,4 @@ different scores. Timings change on every run.
 | `data/processed/` | The cleaned 75,000-flow sample (Parquet) |
 | `data/reference/` | Descriptions of the CICFlowMeter features |
 | `models/` | Tuned models, saved by notebook 03 (not in this repository) |
-| `reports/` | Figures (PNG) and result tables (CSV), saved here when the notebooks run. Only the cleaning counts, which notebook 02 needs, are in this repository; the other results can be read in the notebooks |
+| `reports/` | Figures (PNG) and result tables (CSV) saved by the notebooks |
