@@ -1,0 +1,11 @@
+# Raw CSE-CIC-IDS2018 files are too big for GitHub; the README links to the source.
+IDS 2018 Intrusion CSVs (CSE-CIC-IDS2018)/
+
+# Fitted models are rebuilt by notebook 03
+models/*
+!models/.gitkeep
+
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

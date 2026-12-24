@@ -1,0 +1,71 @@
+# Multi-class Classification for Cloud Network Intrusion Detection on AWS Using CSE-CIC-IDS2018
+
+Project for CMP6202 Artificial Intelligence and Machine Learning (Birmingham City University, 2026–27). Seven
+classifiers label network flows as Benign, FTP-BruteForce or SSH-Bruteforce, using one day of the CSE-CIC-IDS2018
+dataset.
+
+## Notebooks
+
+Run them in this order. Each notebook uses files saved by the ones before it.
+
+| Notebook | What it does | Raw files needed |
+|---|---|---|
+| `01_data_preparation.ipynb` | Loads the dataset, cleans it, removes duplicates and takes a 75,000-flow sample | `02-14-2018.csv` |
+| `02_exploratory_analysis.ipynb` | Splits the data and explores the training set | none |
+| `03_modelling.ipynb` | Builds the pipelines, compares and tunes seven models with cross-validation | none |
+| `04_evaluation.ipynb` | Tests the models, runs the comparison experiments, tries an unseen day and compares the models | `02-14-2018.csv`, `02-15-2018.csv` |
+
+## Data
+
+The raw files are too big for GitHub (about 360 MB each). They can be downloaded from:
+
+- the Registry of Open Data on AWS, <https://registry.opendata.aws/cse-cic-ids2018>
+  (`Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv` and `Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv`), or
+- the Kaggle mirror *IDS 2018 Intrusion CSVs (CSE-CIC-IDS2018)* (`02-14-2018.csv` and `02-15-2018.csv`).
+
+Put them here, with the Kaggle file names:
+
+```
+IDS 2018 Intrusion CSVs (CSE-CIC-IDS2018)/02-14-2018.csv
+IDS 2018 Intrusion CSVs (CSE-CIC-IDS2018)/02-15-2018.csv
+```
+
+The cleaned 75,000-flow sample is already in `data/processed/`, so notebooks 02 and 03 run without the raw files.
+
+### Licence and citation
+
+- **Licence:** CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>), as listed for the Kaggle mirror.
+- **Citation:** the Canadian Institute for Cybersecurity asks that “any use or redistribution of the data must include a
+  citation to the CSE-CIC-IDS2018 dataset and a link to this page in AWS”
+  (<https://www.unb.ca/cic/datasets/ids-2018.html>, section 5). The AWS page is linked above.
+- **Changes made:** `data/processed/sample_75k_dedup.parquet` comes from `02-14-2018.csv`. Rows with Infinity, NaN or
+  impossible negative values were removed, then duplicate and contradictory flows, and a stratified sample of 75,000
+  flows was taken (seed 42). The counts are in `reports/tables/3_3_cleaning_stages.csv`.
+
+> Sharafaldin, I., Lashkari, A.H. and Ghorbani, A.A. (2018) ‘Toward generating a new intrusion detection dataset and
+> intrusion traffic characterization’, *Proceedings of the 4th International Conference on Information Systems Security
+> and Privacy (ICISSP 2018)*. SciTePress, pp. 108–116. Available at: https://doi.org/10.5220/0006639801080116.
+
+## Run on Google Colab
+
+1. Upload this folder to Google Drive as `MyDrive/CMP6202_NIDS/Project/` and add the two raw files.
+2. Open a notebook from Drive with Google Colab. If the folder is somewhere else, change the path in the first cell.
+3. Run the first cell and allow Drive access, then run the other cells in order.
+
+To run the notebooks on a computer instead, replace the first code cell with `%cd ..`, so that they run from the project
+folder.
+
+The outputs saved in the notebooks and in `reports/` come from a run on a MacBook (Python 3.12) with scikit-learn 1.9.1,
+imbalanced-learn 0.14.2, pandas 3.1.0 and numpy 2.4.6. Every random step uses seed 42, but other library versions,
+including the ones on Colab, can choose different settings and give slightly different scores. Timings change on every
+run.
+
+## Folders
+
+| Path | Content |
+|---|---|
+| `notebooks/` | The four notebooks |
+| `data/processed/` | The cleaned 75,000-flow sample (Parquet) |
+| `data/reference/` | Descriptions of the CICFlowMeter features |
+| `models/` | Tuned models, saved by notebook 03 (not in this repository) |
+| `reports/` | Figures (PNG) and result tables (CSV) saved by the notebooks |
