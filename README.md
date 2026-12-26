@@ -17,11 +17,17 @@ Run them in this order. Each notebook uses files saved by the ones before it.
 
 ## Data
 
-The raw files are too big for GitHub (about 360 MB each). They can be downloaded from:
+The raw files are too big for GitHub (about 360 MB each), so download these two days yourself:
 
-- the Registry of Open Data on AWS, <https://registry.opendata.aws/cse-cic-ids2018>
-  (`Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv` and `Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv`), or
-- the Kaggle mirror *IDS 2018 Intrusion CSVs (CSE-CIC-IDS2018)* (`02-14-2018.csv` and `02-15-2018.csv`).
+| Day | File on Kaggle | File on AWS | Used in |
+|---|---|---|---|
+| 14 February 2018 | `02-14-2018.csv` | `Wednesday-14-02-2018_TrafficForML_CICFlowMeter.csv` | Notebooks 01 and 04 |
+| 15 February 2018 | `02-15-2018.csv` | `Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv` | Notebook 04 |
+
+- **Kaggle (the files I used):** *IDS 2018 Intrusion CSVs (CSE-CIC-IDS2018)*,
+  <https://www.kaggle.com/datasets/solarmainframe/ids-intrusion-csv>. Download the two files from the list on that page.
+- **AWS (the original source):** Registry of Open Data, <https://registry.opendata.aws/cse-cic-ids2018>. Rename the two
+  files to the Kaggle names.
 
 Put them here, with the Kaggle file names:
 
@@ -31,6 +37,7 @@ IDS 2018 Intrusion CSVs (CSE-CIC-IDS2018)/02-15-2018.csv
 ```
 
 The cleaned 75,000-flow sample is already in `data/processed/`, so notebooks 02 and 03 run without the raw files.
+Notebook 01 also reads `data/reference/cicflowmeter_features.csv`, which is in this repository.
 
 ### Licence and citation
 
@@ -39,8 +46,8 @@ The cleaned 75,000-flow sample is already in `data/processed/`, so notebooks 02 
   citation to the CSE-CIC-IDS2018 dataset and a link to this page in AWS”
   (<https://www.unb.ca/cic/datasets/ids-2018.html>, section 5). The AWS page is linked above.
 - **My changes:** `data/processed/sample_75k_dedup.parquet` comes from `02-14-2018.csv`. I removed rows with Infinity,
-  NaN or impossible negative values, removed duplicate and contradictory flows, and took a stratified sample of 75,000
-  flows (seed 42). The counts are in `reports/tables/3_3_cleaning_stages.csv`.
+  NaN or impossible negative values, removed duplicate and contradictory flows, and took a sample of 75,000 flows
+  that keeps every FTP flow (seed 42). The counts are in `reports/tables/3_3_cleaning_stages.csv`.
 
 > Sharafaldin, I., Lashkari, A.H. and Ghorbani, A.A. (2018) ‘Toward generating a new intrusion detection dataset and
 > intrusion traffic characterization’, *Proceedings of the 4th International Conference on Information Systems Security
